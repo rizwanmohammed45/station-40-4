@@ -1,0 +1,38 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Ensure _redirects is included in the publish output
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Known valid routes → 200
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/archive"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/manifesto"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/signals"
+  to = "/index.html"
+  status = 200
+
+# All unknown routes → 404 (genuine HTTP 404, serves the 404 experience)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

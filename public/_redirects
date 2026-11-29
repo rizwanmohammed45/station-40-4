@@ -1,0 +1,13 @@
+# STATION 40.4 — Netlify/Bolt _redirects
+# Serve known valid routes as the SPA (200).
+# Unknown routes return a GENUINE HTTP 404 while still serving the 404 experience.
+# This is the key to Gate 1 compliance.
+
+# Valid routes -> index.html with 200
+/                 /index.html 200
+/archive          /index.html 200
+/manifesto        /index.html 200
+/signals          /index.html 200
+
+# Everything else -> index.html but with 404 status
+/*                /index.html 404
